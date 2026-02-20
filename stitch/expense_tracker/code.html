@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Expense Tracker - Productivity App</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#050b1a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1.5rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1)
+    }
+.grainy-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuABJv132e4F3hL4yW_n8GclrjA2oVEc2NqH7SGMHUfRKoSHXZi9XAqnJYFgzJAXCngIVK1p3jpskRAtKtOIt3UA29HYiTaz3Yu29sX4pMwEjghmi5ObT4JVH2vNCA_AfaxqxIw3yCH0L_MkvKvIFqU5ACPw2xhK9cb74KzG_nKsQW1VFUyX2tANDfbcYP53vKuVzoBJukosMo6S7ldgU_mYvM5J6hT6U3yzIhhOMf6x2xcXXkKheStt1UgYeEXZW6-xGFCj5JwSxMpC);
+    opacity: 0.05
+    }
+.blob {
+    filter: blur(80px);
+    z-index: 0
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen relative overflow-x-hidden">
+<!-- Abstract Background Shapes -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="blob absolute top-[-10%] left-[-10%] w-[60%] h-[50%] bg-primary/30 rounded-full"></div>
+<div class="blob absolute bottom-[10%] right-[-10%] w-[50%] h-[40%] bg-primary/20 rounded-full"></div>
+<div class="blob absolute top-[40%] right-[10%] w-[30%] h-[30%] bg-blue-600/10 rounded-full"></div>
+<div class="absolute inset-0 grainy-bg"></div>
+</div>
+<div class="relative z-10 flex flex-col min-h-screen max-w-md mx-auto pb-24">
+<!-- Header -->
+<header class="flex items-center justify-between p-6 pt-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full glass flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBHCucHSC26f9vwej-lGdSoQDPI3bZ1ey6w8dzeY9rZvOa3-P5G8v-dwUxA72xYPJTF6Ja_XPR02dCpCmqV24XBSgwBmjOf8YsShbFtFjVbxE-5WuGwyDMZHrYv7RVGJ7yuSkExUNv85iMIsPRdibDcBWdPsk-2mlNujkerLL5L6_58AkVwSyCKZDbns-d9OnDS9ENq13am5cIxW_c3NYfbuOVcNHHHojQ06IA9bct5dbxNalV3h2ofQqzYOm3XRflgCN_4Q8X0_Ok"/>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium">Welcome back,</p>
+<p class="text-sm font-bold">Alex Rivera</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-100">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+</header>
+<!-- Main Balance Card -->
+<section class="px-6 py-4">
+<div class="glass rounded-xl p-6 flex flex-col gap-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary/40 text-4xl">water_drop</span>
+</div>
+<div>
+<p class="text-sm text-slate-400 font-medium mb-1">Total Balance</p>
+<h1 class="text-4xl font-light tracking-tight">$12,450.00</h1>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-xs font-bold text-emerald-400 flex items-center">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span>
+                            +2.4%
+                        </span>
+<span class="text-xs text-slate-500">from last month</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<p class="text-xs font-medium text-slate-300">Monthly Limit</p>
+<p class="text-xs font-bold text-slate-100">65% <span class="text-slate-500 font-normal">($650 / $1,000)</span></p>
+</div>
+<div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[65%]"></div>
+</div>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="flex-1 bg-primary text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-all">
+                        View Analytics
+                    </button>
+<button class="w-12 glass flex items-center justify-center rounded-lg text-slate-100">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Filters -->
+<div class="flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar">
+<button class="px-5 py-2 rounded-full bg-primary text-white text-xs font-bold whitespace-nowrap">Daily</button>
+<button class="px-5 py-2 rounded-full glass text-slate-400 text-xs font-bold whitespace-nowrap">Weekly</button>
+<button class="px-5 py-2 rounded-full glass text-slate-400 text-xs font-bold whitespace-nowrap">Monthly</button>
+<button class="px-5 py-2 rounded-full glass text-slate-400 text-xs font-bold whitespace-nowrap">Yearly</button>
+</div>
+<!-- Transaction List -->
+<section class="px-6 flex flex-col gap-3 flex-1">
+<h3 class="text-sm font-bold text-slate-400 px-1 mt-2">Recent Transactions</h3>
+<!-- Item 1 -->
+<div class="glass p-4 rounded-lg flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full glass flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Grocery Store</p>
+<p class="text-[10px] text-slate-500 font-medium">Today, 10:45 AM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">-$84.20</p>
+<p class="text-[10px] text-slate-500">Food &amp; Drink</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass p-4 rounded-lg flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full glass flex items-center justify-center text-emerald-400">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Salary Deposit</p>
+<p class="text-[10px] text-slate-500 font-medium">Yesterday, 09:00 AM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-emerald-400">+$4,200.00</p>
+<p class="text-[10px] text-slate-500">Income</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="glass p-4 rounded-lg flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full glass flex items-center justify-center text-blue-400">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Uber Trip</p>
+<p class="text-[10px] text-slate-500 font-medium">May 12, 08:20 PM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">-$12.50</p>
+<p class="text-[10px] text-slate-500">Transport</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="glass p-4 rounded-lg flex items-center justify-between group cursor-pointer hover:bg-white/10 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full glass flex items-center justify-center text-purple-400">
+<span class="material-symbols-outlined">movie</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Netflix Sub</p>
+<p class="text-[10px] text-slate-500 font-medium">May 10, 04:00 AM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">-$15.99</p>
+<p class="text-[10px] text-slate-500">Entertainment</p>
+</div>
+</div>
+</section>
+<!-- Navigation Bar -->
+<nav class="fixed bottom-6 left-6 right-6 h-16 glass rounded-full flex items-center justify-around px-4 z-50">
+<a class="flex flex-col items-center justify-center text-primary" href="#">
+<span class="material-symbols-outlined text-[24px]">house</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+</a>
+<!-- Floating Add Button -->
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg shadow-primary/40 ring-4 ring-background-dark">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">leaderboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</a>
+</nav>
+</div>
+<!-- Background Pattern Image Overlay -->
+<div class="fixed inset-0 pointer-events-none opacity-10 mix-blend-overlay">
+<img alt="Background pattern" class="w-full h-full object-cover" data-alt="Abstract blue wavy lines and organic shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Eicb_usM8khfMV9S5GIx_x3BiLxYo_WjKOavg2v-lwQsrJe_dFU4c9ctmU4G1BoLpvqQ7FgW6NIwhDVfM2r7-k1CT7v76Md8CoUBCIxwTHxpspFSDmowCKMPwGFXBSQc8FQpU7vdHe3s8Lq8jiVcIKt1CncjMFT6TRHGfTKlDv3Z0pl2jgte_TQLZ6HbVOhpAXdIjsYPqluII2qleLomieJ0wa_gA_0StOUQT_VJ0coF8at1M3nAdR9HC6SYjwJ1Um2XXC_GkiS-"/>
+</div>
+</body></html>

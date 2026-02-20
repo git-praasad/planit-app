@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Productivity Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3)
+    }
+.bg-grain {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDn8TLCSq2Piu4JXrHDt4ovdrJ1HTKT3Ces3vrG73t2AMDbMmG590wzfMXf39zemLfWkagKyZrjFvysNn2XjL2sKoS-ZQNQnXcumSI5i0djP9NfLS6XDmibUtAFw-RPGxOp5rJMttdTpehJXLPVm9BJ5yq-_tFCe3tRZNBFkvTIR76V2TF6gFOshLgxJkVtp4q_bfBbCUBDm-vI79gcQP5hUTCPZeDIXefflYAqXE7zKMBRtBM2Mt1pKO3TWrqwfpHxnK47qDJWFLak);
+    opacity: 0.05
+    }
+.organic-blob {
+    filter: blur(80px);
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen relative overflow-x-hidden">
+<!-- Background Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="absolute inset-0 bg-gradient-to-br from-[#0a192f] via-[#101622] to-[#1152d4]/20"></div>
+<div class="bg-grain absolute inset-0"></div>
+<div class="organic-blob bg-primary/20 w-[500px] h-[500px] -top-20 -left-20"></div>
+<div class="organic-blob bg-blue-400/10 w-[400px] h-[400px] top-1/2 -right-20"></div>
+</div>
+<!-- Main Content Wrapper -->
+<div class="relative z-10 max-w-md mx-auto min-h-screen flex flex-col px-6 pt-12 pb-32">
+<!-- Header Section -->
+<header class="flex items-center justify-between mb-10">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full border-2 border-primary/30 p-0.5">
+<img alt="User Profile" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a young man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4oleMHG4Ah8wVZR0p1jJIiU__OQZh0pwn9WP4H3ubwBhOQVOXlevJ8LsSKfctW9o3k5z7rvZFhHBLnqRH6Ig_l_WnyLw2pILviMCZ9kehDZs9mi8UO-p9i40qScG9Cn-VnODp0Lr_-r_-RDwNGu0Ezd4kNy-A8kPJTpUFyKYMSIQw0Y2LneuxNdv4BF0sIcMsi0KbO97FZ0jsTztZu8xlFhdv7sYxt-E3qVPyVDV2OlPWByrBTRvqFFyQk6U6zVW6wbP9GwtxxyRg"/>
+</div>
+<div>
+<h2 class="text-sm text-slate-400 font-medium">Good morning,</h2>
+<h1 class="text-xl font-bold tracking-tight">Alex Sterling</h1>
+</div>
+</div>
+<button class="size-12 rounded-full glass-card flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="glass-card p-6 rounded-xl flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+</div>
+<span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Expenses</span>
+</div>
+<div>
+<p class="text-2xl font-bold">$1,240.00</p>
+<p class="text-xs text-rose-400 flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">trending_down</span>
+                        5.2% this week
+                    </p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+</div>
+<span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Streak</span>
+</div>
+<div>
+<p class="text-2xl font-bold">12 Days</p>
+<p class="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                        New Record
+                    </p>
+</div>
+</div>
+</div>
+<!-- Progress Highlight -->
+<div class="glass-card p-6 rounded-xl mb-8 relative overflow-hidden">
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex-1">
+<h3 class="text-lg font-bold mb-1">Daily Focus</h3>
+<p class="text-sm text-slate-400 mb-4">You've completed 75% of your target goals today.</p>
+<button class="bg-primary hover:bg-primary/80 text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-primary/20">
+                        View Details
+                    </button>
+</div>
+<div class="relative size-24 flex items-center justify-center">
+<svg class="size-full transform -rotate-90">
+<circle class="text-white/5" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-lg font-bold">75%</span>
+</div>
+</div>
+</div>
+<!-- Today's Tasks Section -->
+<section class="flex-1">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Today's Tasks</h3>
+<button class="text-primary text-sm font-semibold hover:underline">See all</button>
+</div>
+<div class="space-y-3">
+<!-- Task Item 1 -->
+<div class="glass-card p-4 rounded-xl flex items-center gap-4 group cursor-pointer hover:bg-white/5 transition-all">
+<button class="size-6 rounded-full border-2 border-primary flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100">check</span>
+</button>
+<div class="flex-1">
+<p class="font-semibold text-sm">Review Design Systems</p>
+<p class="text-xs text-slate-400">Due 02:00 PM • High Priority</p>
+</div>
+<div class="size-8 rounded-full flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">more_vert</span>
+</div>
+</div>
+<!-- Task Item 2 -->
+<div class="glass-card p-4 rounded-xl flex items-center gap-4 group cursor-pointer hover:bg-white/5 transition-all">
+<button class="size-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-primary">
+</button>
+<div class="flex-1">
+<p class="font-semibold text-sm">Meeting with Engineering</p>
+<p class="text-xs text-slate-400">Due 04:30 PM • Team</p>
+</div>
+<div class="size-8 rounded-full flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">more_vert</span>
+</div>
+</div>
+<!-- Task Item 3 (Completed) -->
+<div class="glass-card p-4 rounded-xl flex items-center gap-4 opacity-50">
+<button class="size-6 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<div class="flex-1">
+<p class="font-semibold text-sm line-through">Send Weekly Report</p>
+<p class="text-xs text-slate-400 italic">Completed at 09:12 AM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Action Button -->
+<button class="fixed bottom-28 right-8 size-14 rounded-full bg-primary text-white flex items-center justify-center shadow-2xl shadow-primary/40 hover:scale-105 active:scale-95 transition-transform z-20">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-[380px] h-20 glass-card rounded-full flex items-center justify-around px-4 z-20">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">grid_view</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Stats</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Plan</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

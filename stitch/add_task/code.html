@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Task - Productivity App</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0c14",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1)
+    }
+.glass-dark {
+    background: rgba(16, 22, 34, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05)
+    }
+.grainy-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.04;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBbyJGYA8eqf9HeQf0P8fmg-rxFIKVm5kXhyDpBAAA7pK72hY6Hqfe6B1XJzmZhRVHCwWoi93jP85MsfaLK1a_t3O8Jzihvt6TKB5FRn54-xN28urKnllkdBLunAIzWV_cq8aFH-Naz6kGRPjSZIKAUhi_LB0qlwyOUj1bhQX-ry3D9b0vG6gjmnNrBt08Y68UO3DNgLIwAtIDpCbYHUFjYQjVEOoZZua-ZHq1MUMWJzAQpmbJIULGratVwSuokKC2m4z624OTR8XKO)
+    }
+.bg-gradient-mesh {
+    background: radial-gradient(circle at 20% 20%, #1152d4 0%, transparent 40%), radial-gradient(circle at 80% 80%, #061b4a 0%, transparent 40%), radial-gradient(circle at 50% 50%, #0a0c14 0%, #000 100%)
+    }
+.organic-blob {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.4
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-slate-100 overflow-hidden antialiased">
+<div class="grainy-overlay"></div>
+<!-- Background Canvas -->
+<div class="fixed inset-0 bg-gradient-mesh overflow-hidden">
+<div class="organic-blob bg-primary w-[500px] h-[500px] -top-48 -left-48"></div>
+<div class="organic-blob bg-blue-900 w-[400px] h-[400px] bottom-10 -right-20"></div>
+</div>
+<div class="relative z-10 flex flex-col h-screen max-w-md mx-auto px-6 py-8">
+<!-- Header -->
+<header class="flex items-center justify-between mb-12">
+<button class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+<h1 class="text-sm font-semibold tracking-widest uppercase text-slate-400">New Task</h1>
+<div class="w-10 h-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Input Container -->
+<main class="flex-1 flex flex-col gap-8">
+<div class="space-y-6">
+<div class="group transition-all">
+<label class="block text-[10px] uppercase tracking-widest text-primary font-bold mb-2 ml-1">Task Title</label>
+<input class="w-full bg-transparent border-none text-3xl font-light placeholder:text-slate-700 focus:ring-0 p-0 text-slate-100" placeholder="What needs to be done?" type="text"/>
+</div>
+<div class="glass-dark rounded-xl p-6 transition-all border-white/5">
+<label class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-3">Description</label>
+<textarea class="w-full bg-transparent border-none resize-none text-lg font-normal placeholder:text-slate-700 focus:ring-0 p-0 text-slate-300" placeholder="Add details..." rows="4"></textarea>
+</div>
+</div>
+<!-- Schedule & Metadata -->
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full glass text-slate-300 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-primary text-xl">calendar_today</span>
+<span class="text-sm font-medium">Today</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full glass text-slate-300 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-primary text-xl">notifications_active</span>
+<span class="text-sm font-medium">9:00 AM</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full glass text-slate-300 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-primary text-xl">flag</span>
+<span class="text-sm font-medium">High</span>
+</button>
+<button class="w-11 h-11 rounded-full glass flex items-center justify-center text-slate-300 hover:text-primary transition-all">
+<span class="material-symbols-outlined">tag</span>
+</button>
+</div>
+</main>
+<!-- Floating Action Button Area -->
+<footer class="mt-auto pt-8 pb-4 flex justify-center">
+<button class="group relative w-full py-5 rounded-full glass flex items-center justify-center gap-3 overflow-hidden transition-all active:scale-95">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<!-- Subtle glow effect behind button -->
+<div class="absolute -inset-1 bg-primary blur-2xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
+<span class="relative z-10 text-white font-semibold tracking-wide text-lg">Save Task</span>
+<span class="material-symbols-outlined relative z-10 text-white">arrow_forward</span>
+</button>
+</footer>
+</div>
+<!-- Decorative Organic Shape Background Elements (Images as abstract textures) -->
+<div class="fixed bottom-[-10%] left-[-10%] w-[60%] h-[60%] opacity-20 pointer-events-none">
+<div class="w-full h-full rounded-full bg-primary/30 blur-[120px]"></div>
+</div>
+<!-- Image for visual inspiration context if needed as background element -->
+<img class="fixed top-0 left-0 w-full h-full object-cover mix-blend-overlay opacity-10 pointer-events-none" data-alt="Abstract deep blue organic shapes with grainy texture and soft gradients" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAudyOz8Qc4EU6oqGDi7Je8LFUh3ca85PMfK06lv2KraI34yYV9ywYZ9FRREVnccT-EDpKOQushgucDmbNkAORhOuMVrULhpkpuOSCDBxvEsFelTDYCdw6VU7P3tzImRNbt-kGyf-rK2cEMQQItEbH9eLTHfpmvrQP9244iiDsuVWS5TjKpTheiGgerxHiN024ghgPhdXgVssdSy0PuCIX9AO89AcLW5wNHFZMjOpDzT7OKGsA0XBLExsfpsv4YbE2xsWnItSb2aNac"/>
+</body></html>

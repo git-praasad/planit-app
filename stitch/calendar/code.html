@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Productivity Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#1152d4",
+                "background-light": "#f6f6f8",
+                "background-dark": "#101622",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08)
+    }
+.glass-dark {
+    background: rgba(16, 22, 34, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05)
+    }
+.grainy-bg {
+    background: radial-gradient(circle at 20% 30%, #1a253d 0%, #101622 100%);
+    position: relative
+    }
+.grainy-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDFd4ME9YcJEguKWaRTLyPrW47d7fVcngiaypgMAu7_wX4LpiPdUVIy8bHAfLCZ5vKt96fZ-CeeZz_cE_62tfYtiuOTfMU-4cp_3U6sYbk5okitUn0m__u1cW1QPlPGybodYndMql_UVDsT-5gA4LP4RK2b_-dkJukSHPXeAEAZrYQ0daEqVT7H_jlYEMe6ijg5MBpSn0p55fGky1_aP7TtYc8yVYnZJevOOiM_N7D9mFMFN3k2LPbqz-vQtCBwlRbqaa29PP5m6Q82)
+    }
+.organic-shape-1 {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(17, 82, 212, 0.15) 0%, rgba(17, 82, 212, 0) 70%);
+    top: -50px;
+    right: -50px;
+    filter: blur(40px);
+    z-index: 0
+    }
+.organic-shape-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(17, 82, 212, 0.1) 0%, rgba(17, 82, 212, 0) 70%);
+    bottom: 10%;
+    left: -100px;
+    filter: blur(60px);
+    z-index: 0
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col grainy-bg overflow-hidden">
+<div class="organic-shape-1"></div>
+<div class="organic-shape-2"></div>
+<!-- Top Header -->
+<header class="relative z-10 flex items-center justify-between px-6 pt-8 pb-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-1 cursor-pointer">
+<h1 class="text-2xl font-bold tracking-tight">October 2023</h1>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</div>
+<p class="text-xs text-slate-400 font-medium tracking-wide uppercase mt-1">12 Tasks remaining</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex size-10 items-center justify-center rounded-full glass hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<div class="size-10 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional portrait of a young man for user profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMeQN12doCezLJruQZWLX4uHgDmot_UNZPFwb55aA2pGBVt4H6v5ccF3B0PJE0zmUg6AmAa2qKib6lhhqFrbNM1TjgW1cnlt9yd2gvPWdJRQNYoRLGiuUvB6HzYheldq5SZjSGRY72R15aUjXCxup9LpsJ4Qfo5uOcmjb_vpHheaFa8f-d-FHN2CWUG1KsdDy7b4M6F0NebkRNaxMyEAac3PzZfZq7ytDZOBwuK0lEq3maGJ8lDJNcxYQM4RWOCZxekrL4wlsPXun4"/>
+</div>
+</div>
+</header>
+<!-- Calendar Section -->
+<main class="relative z-10 flex-1 px-4">
+<div class="glass rounded-xl p-4 mt-2">
+<!-- Day Labels -->
+<div class="grid grid-cols-7 mb-2">
+<div class="text-center text-[11px] font-bold text-slate-500 uppercase tracking-widest">Mon</div>
+<div class="text-center text-[11px] font-bold text-slate-500 uppercase tracking-widest">Tue</div>
+<div class="text-center text-[11px] font-bold text-slate-500 uppercase tracking-widest">Wed</div>
+<div class="text-center text-[11px] font-bold text-slate-500 uppercase tracking-widest">Thu</div>
+<div class="text-center text-[11px] font-bold text-slate-500 uppercase tracking-widest">Fri</div>
+<div class="text-center text-[11px] font-bold text-slate-500 uppercase tracking-widest">Sat</div>
+<div class="text-center text-[11px] font-bold text-slate-500 uppercase tracking-widest">Sun</div>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-7 gap-y-1">
+<!-- Empty slots for alignment -->
+<div class="h-12 flex items-center justify-center text-slate-700 font-light">25</div>
+<div class="h-12 flex items-center justify-center text-slate-700 font-light">26</div>
+<div class="h-12 flex items-center justify-center text-slate-700 font-light">27</div>
+<div class="h-12 flex items-center justify-center text-slate-700 font-light">28</div>
+<div class="h-12 flex items-center justify-center text-slate-700 font-light">29</div>
+<div class="h-12 flex items-center justify-center text-slate-700 font-light">30</div>
+<!-- October Days -->
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">1</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">2</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">3</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">
+                        4
+                        <span class="absolute bottom-2 size-1 bg-primary rounded-full"></span>
+</button>
+<!-- Selected Date with Glassmorphism -->
+<button class="h-12 relative flex items-center justify-center">
+<div class="absolute inset-0 m-1 glass-dark rounded-full border border-white/20 flex items-center justify-center text-white font-bold ring-2 ring-primary/40">5</div>
+</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">6</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">
+                        7
+                        <span class="absolute bottom-2 size-1 bg-primary/40 rounded-full"></span>
+</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">8</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">9</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">10</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">
+                        11
+                        <span class="absolute bottom-2 size-1 bg-primary rounded-full"></span>
+</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">12</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">13</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">14</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">15</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">16</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">17</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">18</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">19</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">20</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">21</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">22</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">23</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">24</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">25</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">26</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">27</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">28</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">29</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">30</button>
+<button class="h-12 relative flex items-center justify-center text-sm font-medium">31</button>
+</div>
+</div>
+<!-- Schedule Timeline -->
+<div class="mt-8 mb-24">
+<div class="flex items-center justify-between mb-6 px-2">
+<h3 class="text-xl font-bold">Schedule</h3>
+<button class="text-primary font-semibold text-sm hover:underline">View all</button>
+</div>
+<div class="space-y-4">
+<!-- Task Item 1 -->
+<div class="flex gap-4 group">
+<div class="flex flex-col items-center pt-1">
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter uppercase">09 AM</span>
+<div class="w-[1px] h-full bg-slate-800 my-2"></div>
+</div>
+<div class="flex-1 glass p-4 rounded-xl border-l-4 border-l-primary hover:bg-white/5 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-slate-100">Design Sync</h4>
+<span class="material-symbols-outlined text-slate-500 text-lg">more_horiz</span>
+</div>
+<p class="text-sm text-slate-400">09:00 AM - 10:00 AM</p>
+<div class="flex mt-3 -space-x-2">
+<img class="size-6 rounded-full border border-background-dark" data-alt="Team member profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDykkvg-tue0B-n8KDhbb2lVPcM83w4_zeDbKB4ghS_zh-1l45hVu1TKRh9hMg0NksfX2LKlpOUcutLSVeDxMgLgqkPVJUa6jCZwxH7a6-7L0fGnqLqZGdQ-imQc3dBfa-5TPOAMQEkLd0LwE01hEoigrxsgPmYIOhUbvbAbYF7bpCK6ZCB8Rko-rSYpH-pwcQH_h_oy-0pxEFXugo85YKi6y4ZzTFZDdo6-Ocp6bAONsrk-yhPKlkLHSjPRhuD1gNOMfCSNPj4GzNP"/>
+<img class="size-6 rounded-full border border-background-dark" data-alt="Team member profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4DQYSqL5-x1UXv6PtQ82_6nM6mWpK4nYG06DLcTcIjpplOchvuHGX-DNAo0zazz8XWGjPmMOI6-6z-Pn-IyKiv258irYV4qJgER1LAFL7VnLhHHVARSj9huSjoB9ttrcTZgRRHgGj6kTOBmJmIMDj-5T84iqMCjpO412b-vEa2XLD_vvd7Adm_X-e-jXCnb1jsuZwMIPYNue0AgaTLmqslfQu-s_wpG76KXM-_JrdtwCV80ecVkH58TzPEW7f1YvU0qSWR1wU4HDJ"/>
+<div class="size-6 rounded-full bg-slate-800 border border-background-dark flex items-center justify-center text-[8px] font-bold">+2</div>
+</div>
+</div>
+</div>
+<!-- Task Item 2 -->
+<div class="flex gap-4 group">
+<div class="flex flex-col items-center pt-1">
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter uppercase">01 PM</span>
+<div class="w-[1px] h-full bg-slate-800 my-2"></div>
+</div>
+<div class="flex-1 glass p-4 rounded-xl border-l-4 border-l-emerald-500/50 hover:bg-white/5 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-slate-100">Project Launch</h4>
+<span class="material-symbols-outlined text-slate-500 text-lg">more_horiz</span>
+</div>
+<p class="text-sm text-slate-400">01:00 PM - 02:30 PM</p>
+<div class="mt-3 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Strategic</span>
+</div>
+</div>
+</div>
+<!-- Task Item 3 -->
+<div class="flex gap-4 group">
+<div class="flex flex-col items-center pt-1">
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter uppercase">04 PM</span>
+</div>
+<div class="flex-1 glass p-4 rounded-xl border-l-4 border-l-amber-500/50 hover:bg-white/5 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-slate-100">Client Review</h4>
+<span class="material-symbols-outlined text-slate-500 text-lg">more_horiz</span>
+</div>
+<p class="text-sm text-slate-400">04:00 PM - 05:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-6 z-30">
+<button class="size-14 bg-primary rounded-full shadow-lg shadow-primary/30 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-20 glass-dark border-t border-white/5 px-6 pb-6 pt-3 flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined font-variation-fill">calendar_today</span>
+<span class="text-[10px] font-medium">Calendar</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-[10px] font-medium">Tasks</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-medium">Stats</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</nav>
+</div>
+</body></html>
